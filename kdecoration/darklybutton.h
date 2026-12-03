@@ -155,6 +155,9 @@ private:
     void drawIcon(QPainter *) const;
     void drawTrafficLight(QPainter *) const;
 
+    //* true when this button is drawn as a traffic light
+    bool isTrafficLight() const;
+
     //*@name colors
     //@{
     QColor foregroundColor() const;

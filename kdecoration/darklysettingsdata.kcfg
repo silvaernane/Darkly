@@ -112,6 +112,61 @@
       <default>false</default>
     </entry>
 
+    <!-- traffic lights: macOS-like appearance and metrics (all sizes in logical pixels) -->
+    <entry name="TrafficLightsCustomColors" type = "Bool">
+      <default>false</default>
+    </entry>
+
+    <entry name="TrafficLightCloseColor" type = "Color">
+      <default>255,95,87</default>
+    </entry>
+
+    <entry name="TrafficLightMinimizeColor" type = "Color">
+      <default>254,188,46</default>
+    </entry>
+
+    <entry name="TrafficLightMaximizeColor" type = "Color">
+      <default>40,200,64</default>
+    </entry>
+
+    <!-- glyph shown on hover; alpha is honoured -->
+    <entry name="TrafficLightGlyphColor" type = "Color">
+      <default>0,0,0,191</default>
+    </entry>
+
+    <!-- circle color of unfocused windows; alpha is honoured -->
+    <entry name="TrafficLightInactiveColor" type = "Color">
+      <default>255,255,255,38</default>
+    </entry>
+
+    <!-- circle diameter; 0 = automatic (follows button size) -->
+    <entry name="TrafficLightDiameter" type = "Int">
+      <default>0</default>
+      <min>0</min>
+      <max>48</max>
+    </entry>
+
+    <!-- horizontal padding around each circle; only used when the diameter is set -->
+    <entry name="TrafficLightPadding" type = "Int">
+      <default>2</default>
+      <min>0</min>
+      <max>24</max>
+    </entry>
+
+    <!-- space between buttons; -1 = automatic -->
+    <entry name="ButtonSpacing" type = "Int">
+      <default>-1</default>
+      <min>-1</min>
+      <max>32</max>
+    </entry>
+
+    <!-- space between the outermost button and the window edge; -1 = automatic -->
+    <entry name="ButtonSideMargin" type = "Int">
+      <default>-1</default>
+      <min>-1</min>
+      <max>48</max>
+    </entry>
+
     <!-- size grip -->
     <entry name="DrawBackgroundGradient" type = "Bool">
         <default>false</default>

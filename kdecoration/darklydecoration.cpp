@@ -712,11 +712,11 @@ if (m_internalSettings->floatingTitlebar()){
     // left buttons
     if (!m_leftButtons->buttons().isEmpty()) {
         // spacing
-        m_leftButtons->setSpacing(s->smallSpacing() * Metrics::TitleBar_ButtonSpacing);
+        m_leftButtons->setSpacing(buttonSpacing());
 
         // padding
         int vPadding = (isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin) + (isMaximized() ? 0 : 1);
-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
+        const int hPadding = buttonSideMargin();
 
         if (isLeftEdge()) {
             // add offsets on the side buttons, to preserve padding, but satisfy Fitts law
@@ -739,11 +739,11 @@ if (m_internalSettings->floatingTitlebar()){
     // right buttons
     if (!m_rightButtons->buttons().isEmpty()) {
         // spacing
-        m_rightButtons->setSpacing(s->smallSpacing() * Metrics::TitleBar_ButtonSpacing);
+        m_rightButtons->setSpacing(buttonSpacing());
 
         // padding
         int vPadding = (isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin) + (isMaximized() ? 0 : 1);
-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
+        const int hPadding = buttonSideMargin();
 
         if (isRightEdge()) {
             auto button = static_cast<Button *>(m_rightButtons->buttons().back());
@@ -786,11 +786,11 @@ if (m_internalSettings->floatingTitlebar()){
     // left buttons
     if (!m_leftButtons->buttons().isEmpty()) {
         // spacing
-        m_leftButtons->setSpacing(s->smallSpacing() * Metrics::TitleBar_ButtonSpacing);
+        m_leftButtons->setSpacing(buttonSpacing());
 
         // padding
         const int vPadding = isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin;
-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
+        const int hPadding = buttonSideMargin();
         if (isLeftEdge()) {
             // add offsets on the side buttons, to preserve padding, but satisfy Fitts law
             auto button = static_cast<Button *>(m_leftButtons->buttons().front());
@@ -812,11 +812,11 @@ if (m_internalSettings->floatingTitlebar()){
     // right buttons
     if (!m_rightButtons->buttons().isEmpty()) {
         // spacing
-        m_rightButtons->setSpacing(s->smallSpacing() * Metrics::TitleBar_ButtonSpacing);
+        m_rightButtons->setSpacing(buttonSpacing());
 
         // padding
         const int vPadding = isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin;
-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
+        const int hPadding = buttonSideMargin();
         if (isRightEdge()) {
             auto button = static_cast<Button *>(m_rightButtons->buttons().back());
 
@@ -1003,6 +1003,20 @@ int Decoration::buttonSize() const
     case InternalSettings::ButtonVeryLarge:
         return baseSize * 3.5;
     }
+}
+
+//________________________________________________________________
+int Decoration::buttonSpacing() const
+{
+    const int custom = m_internalSettings->buttonSpacing();
+    return custom >= 0 ? custom : settings()->smallSpacing() * Metrics::TitleBar_ButtonSpacing;
+}
+
+//________________________________________________________________
+int Decoration::buttonSideMargin() const
+{
+    const int custom = m_internalSettings->buttonSideMargin();
+    return custom >= 0 ? custom : settings()->smallSpacing() * Metrics::TitleBar_SideMargin;
 }
 
 //________________________________________________________________

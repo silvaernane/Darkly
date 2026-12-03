@@ -57,6 +57,16 @@ ConfigWidget::ConfigWidget(QObject *parent, const KPluginMetaData &data, const Q
     connect(m_ui.blurTransparentTitleBar, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
     connect(m_ui.matchInactiveTitleBar, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
     connect(m_ui.trafficLights, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightsCustomColors, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightCloseColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightMinimizeColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightMaximizeColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightGlyphColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightInactiveColor, &KColorButton::changed, this, &ConfigWidget::updateChanged);
+    connect(m_ui.trafficLightDiameter, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.trafficLightPadding, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.buttonSpacing, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.buttonSideMargin, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
 
     // track animations changes
     connect(m_ui.animationsEnabled, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
@@ -98,6 +108,16 @@ void ConfigWidget::load()
     m_ui.blurTransparentTitleBar->setChecked(m_internalSettings->blurTransparentTitleBar());
     m_ui.matchInactiveTitleBar->setChecked(m_internalSettings->matchInactiveTitleBar());
     m_ui.trafficLights->setChecked(m_internalSettings->trafficLights());
+    m_ui.trafficLightsCustomColors->setChecked(m_internalSettings->trafficLightsCustomColors());
+    m_ui.trafficLightCloseColor->setColor(m_internalSettings->trafficLightCloseColor());
+    m_ui.trafficLightMinimizeColor->setColor(m_internalSettings->trafficLightMinimizeColor());
+    m_ui.trafficLightMaximizeColor->setColor(m_internalSettings->trafficLightMaximizeColor());
+    m_ui.trafficLightGlyphColor->setColor(m_internalSettings->trafficLightGlyphColor());
+    m_ui.trafficLightInactiveColor->setColor(m_internalSettings->trafficLightInactiveColor());
+    m_ui.trafficLightDiameter->setValue(m_internalSettings->trafficLightDiameter());
+    m_ui.trafficLightPadding->setValue(m_internalSettings->trafficLightPadding());
+    m_ui.buttonSpacing->setValue(m_internalSettings->buttonSpacing());
+    m_ui.buttonSideMargin->setValue(m_internalSettings->buttonSideMargin());
 
     // load shadows
     if (m_internalSettings->shadowSize() <= InternalSettings::ShadowVeryLarge)
@@ -137,6 +157,16 @@ void ConfigWidget::save()
     m_internalSettings->setBlurTransparentTitleBar(m_ui.blurTransparentTitleBar->isChecked());
     m_internalSettings->setMatchInactiveTitleBar(m_ui.matchInactiveTitleBar->isChecked());
     m_internalSettings->setTrafficLights(m_ui.trafficLights->isChecked());
+    m_internalSettings->setTrafficLightsCustomColors(m_ui.trafficLightsCustomColors->isChecked());
+    m_internalSettings->setTrafficLightCloseColor(m_ui.trafficLightCloseColor->color());
+    m_internalSettings->setTrafficLightMinimizeColor(m_ui.trafficLightMinimizeColor->color());
+    m_internalSettings->setTrafficLightMaximizeColor(m_ui.trafficLightMaximizeColor->color());
+    m_internalSettings->setTrafficLightGlyphColor(m_ui.trafficLightGlyphColor->color());
+    m_internalSettings->setTrafficLightInactiveColor(m_ui.trafficLightInactiveColor->color());
+    m_internalSettings->setTrafficLightDiameter(m_ui.trafficLightDiameter->value());
+    m_internalSettings->setTrafficLightPadding(m_ui.trafficLightPadding->value());
+    m_internalSettings->setButtonSpacing(m_ui.buttonSpacing->value());
+    m_internalSettings->setButtonSideMargin(m_ui.buttonSideMargin->value());
 
     m_internalSettings->setShadowSize(m_ui.shadowSize->currentIndex());
     m_internalSettings->setShadowStrength(qRound(qreal(m_ui.shadowStrength->value() * 255) / 100));
@@ -188,6 +218,16 @@ void ConfigWidget::defaults()
     m_ui.blurTransparentTitleBar->setChecked(m_internalSettings->blurTransparentTitleBar());
     m_ui.matchInactiveTitleBar->setChecked(m_internalSettings->matchInactiveTitleBar());
     m_ui.trafficLights->setChecked(m_internalSettings->trafficLights());
+    m_ui.trafficLightsCustomColors->setChecked(m_internalSettings->trafficLightsCustomColors());
+    m_ui.trafficLightCloseColor->setColor(m_internalSettings->trafficLightCloseColor());
+    m_ui.trafficLightMinimizeColor->setColor(m_internalSettings->trafficLightMinimizeColor());
+    m_ui.trafficLightMaximizeColor->setColor(m_internalSettings->trafficLightMaximizeColor());
+    m_ui.trafficLightGlyphColor->setColor(m_internalSettings->trafficLightGlyphColor());
+    m_ui.trafficLightInactiveColor->setColor(m_internalSettings->trafficLightInactiveColor());
+    m_ui.trafficLightDiameter->setValue(m_internalSettings->trafficLightDiameter());
+    m_ui.trafficLightPadding->setValue(m_internalSettings->trafficLightPadding());
+    m_ui.buttonSpacing->setValue(m_internalSettings->buttonSpacing());
+    m_ui.buttonSideMargin->setValue(m_internalSettings->buttonSideMargin());
 
     m_ui.shadowSize->setCurrentIndex(m_internalSettings->shadowSize());
     m_ui.shadowStrength->setValue(qRound(qreal(m_internalSettings->shadowStrength() * 100) / 255));
@@ -227,6 +267,26 @@ void ConfigWidget::updateChanged()
     else if (m_ui.matchInactiveTitleBar->isChecked() != m_internalSettings->matchInactiveTitleBar())
         modified = true;
     else if (m_ui.trafficLights->isChecked() != m_internalSettings->trafficLights())
+        modified = true;
+    else if (m_ui.trafficLightsCustomColors->isChecked() != m_internalSettings->trafficLightsCustomColors())
+        modified = true;
+    else if (m_ui.trafficLightCloseColor->color() != m_internalSettings->trafficLightCloseColor())
+        modified = true;
+    else if (m_ui.trafficLightMinimizeColor->color() != m_internalSettings->trafficLightMinimizeColor())
+        modified = true;
+    else if (m_ui.trafficLightMaximizeColor->color() != m_internalSettings->trafficLightMaximizeColor())
+        modified = true;
+    else if (m_ui.trafficLightGlyphColor->color() != m_internalSettings->trafficLightGlyphColor())
+        modified = true;
+    else if (m_ui.trafficLightInactiveColor->color() != m_internalSettings->trafficLightInactiveColor())
+        modified = true;
+    else if (m_ui.trafficLightDiameter->value() != m_internalSettings->trafficLightDiameter())
+        modified = true;
+    else if (m_ui.trafficLightPadding->value() != m_internalSettings->trafficLightPadding())
+        modified = true;
+    else if (m_ui.buttonSpacing->value() != m_internalSettings->buttonSpacing())
+        modified = true;
+    else if (m_ui.buttonSideMargin->value() != m_internalSettings->buttonSideMargin())
         modified = true;
 
     // animations

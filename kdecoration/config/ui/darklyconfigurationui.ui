@@ -220,6 +220,262 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tabButtons">
+      <attribute name="title">
+       <string>Window buttons</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayoutButtons">
+       <item row="0" column="0" colspan="3">
+        <widget class="QCheckBox" name="trafficLightsCustomColors">
+         <property name="toolTip">
+          <string>Use the colors below for traffic light buttons instead of the color scheme's negative/neutral/positive colors.</string>
+         </property>
+         <property name="text">
+          <string>Use custom traffic light colors (macOS style)</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="trafficLightCloseColorLabel">
+         <property name="text">
+          <string>Close color:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightCloseColor</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="KColorButton" name="trafficLightCloseColor">
+         <property name="alphaChannelEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="trafficLightMinimizeColorLabel">
+         <property name="text">
+          <string>Minimize color:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightMinimizeColor</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="KColorButton" name="trafficLightMinimizeColor">
+         <property name="alphaChannelEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="trafficLightMaximizeColorLabel">
+         <property name="text">
+          <string>Maximize color:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightMaximizeColor</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="KColorButton" name="trafficLightMaximizeColor">
+         <property name="alphaChannelEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="trafficLightGlyphColorLabel">
+         <property name="text">
+          <string>Symbol color (on hover):</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightGlyphColor</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="KColorButton" name="trafficLightGlyphColor">
+         <property name="alphaChannelEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="trafficLightInactiveColorLabel">
+         <property name="text">
+          <string>Unfocused window color:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightInactiveColor</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="KColorButton" name="trafficLightInactiveColor">
+         <property name="alphaChannelEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="trafficLightDiameterLabel">
+         <property name="text">
+          <string>Circle diameter:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightDiameter</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QSpinBox" name="trafficLightDiameter">
+         <property name="toolTip">
+          <string>Diameter of each traffic light circle. Automatic follows the button size.</string>
+         </property>
+         <property name="suffix">
+          <string notr="true"> px</string>
+         </property>
+         <property name="minimum">
+          <number>0</number>
+         </property>
+         <property name="maximum">
+          <number>48</number>
+         </property>
+         <property name="specialValueText">
+          <string>Automatic</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="trafficLightPaddingLabel">
+         <property name="text">
+          <string>Circle padding:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>trafficLightPadding</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QSpinBox" name="trafficLightPadding">
+         <property name="toolTip">
+          <string>Horizontal padding on each side of a circle. Only used when a diameter is set.</string>
+         </property>
+         <property name="suffix">
+          <string notr="true"> px</string>
+         </property>
+         <property name="minimum">
+          <number>0</number>
+         </property>
+         <property name="maximum">
+          <number>24</number>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="0">
+        <widget class="QLabel" name="buttonSpacingLabel">
+         <property name="text">
+          <string>Button spacing:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>buttonSpacing</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1">
+        <widget class="QSpinBox" name="buttonSpacing">
+         <property name="toolTip">
+          <string>Space between titlebar buttons.</string>
+         </property>
+         <property name="suffix">
+          <string notr="true"> px</string>
+         </property>
+         <property name="minimum">
+          <number>-1</number>
+         </property>
+         <property name="maximum">
+          <number>32</number>
+         </property>
+         <property name="specialValueText">
+          <string>Automatic</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="0">
+        <widget class="QLabel" name="buttonSideMarginLabel">
+         <property name="text">
+          <string>Side margin:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>buttonSideMargin</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="1">
+        <widget class="QSpinBox" name="buttonSideMargin">
+         <property name="toolTip">
+          <string>Space between the outermost button and the window edge.</string>
+         </property>
+         <property name="suffix">
+          <string notr="true"> px</string>
+         </property>
+         <property name="minimum">
+          <number>-1</number>
+         </property>
+         <property name="maximum">
+          <number>48</number>
+         </property>
+         <property name="specialValueText">
+          <string>Automatic</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="2">
+        <spacer name="buttonsTabHSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </spacer>
+       </item>
+       <item row="11" column="0" colspan="3">
+        <spacer name="buttonsTabVSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tab_2">
       <attribute name="title">
        <string>Animations</string>

@@ -67,6 +67,12 @@ public:
     //* button size
     int buttonSize() const;
 
+    //* space between buttons (pixels)
+    int buttonSpacing() const;
+
+    //* space between outermost button and window edge (pixels)
+    int buttonSideMargin() const;
+
     //*@name active state change animation
     //@{
     void setOpacity(qreal);

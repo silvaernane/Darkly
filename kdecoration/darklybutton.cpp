@@ -164,6 +164,22 @@ void Button::drawIcon(QPainter *painter) const
     all further rendering is performed inside QRect( 0, 0, 18, 18 )
     */
     const QRectF rect = geometry().marginsRemoved(m_padding);
+
+    if (isTrafficLight()) {
+        // circle centred in the content rect; glyphs are drawn in an 18x18 unit box
+        const qreal custom = d->internalSettings()->trafficLightDiameter();
+        const qreal diameter = custom > 0 ? custom : rect.height() * 0.9;
+        QPointF center = rect.center();
+        auto c = decoration()->window();
+        if (c && c->isMaximized() && d->internalSettings()->floatingTitlebar())
+            center += QPointF(0, rect.height() / 20);
+        painter->translate(center);
+        painter->scale(diameter / 18, diameter / 18);
+        painter->translate(-9, -9);
+        drawTrafficLight(painter);
+        return;
+    }
+
     painter->translate(rect.topLeft());
 
     const qreal width(rect.width());
@@ -171,11 +187,6 @@ void Button::drawIcon(QPainter *painter) const
     auto c = decoration()->window();
     if ( (c && c->isMaximized()) && d->internalSettings()->floatingTitlebar() )  painter->translate(1, 2);
     else painter->translate(1, 1);
-
-    if ((type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize) && d->internalSettings()->trafficLights()){
-        drawTrafficLight(painter);
-        return;
-    }
 
     // render background
     const QColor backgroundColor(this->backgroundColor());
@@ -331,22 +342,26 @@ void Button::drawIcon(QPainter *painter) const
 void Button::drawTrafficLight(QPainter *painter) const
 {
     const KColorScheme window(QPalette::Active, KColorScheme::Window);
+    auto d = qobject_cast<Decoration *>(decoration());
+    const bool custom = d && d->internalSettings()->trafficLightsCustomColors();
+    const bool active = decoration()->window()->isActive();
 
     QColor circle;
     switch (type()) {
     case DecorationButtonType::Close:
-        circle = window.foreground(KColorScheme::NegativeText).color();
+        circle = custom ? d->internalSettings()->trafficLightCloseColor() : window.foreground(KColorScheme::NegativeText).color();
         break;
     case DecorationButtonType::Maximize:
-        circle = window.foreground(KColorScheme::PositiveText).color();
+        circle = custom ? d->internalSettings()->trafficLightMaximizeColor() : window.foreground(KColorScheme::PositiveText).color();
         break;
     default:
-        circle = window.foreground(KColorScheme::NeutralText).color();
+        circle = custom ? d->internalSettings()->trafficLightMinimizeColor() : window.foreground(KColorScheme::NeutralText).color();
         break;
     }
 
-    if (!isEnabled() || !decoration()->window()->isActive()) {
-        circle = KColorScheme(QPalette::Active, KColorScheme::Button).background(KColorScheme::NormalBackground).color();
+    if (!isEnabled() || !active) {
+        circle = custom ? d->internalSettings()->trafficLightInactiveColor()
+                        : KColorScheme(QPalette::Active, KColorScheme::Button).background(KColorScheme::NormalBackground).color();
     } else if (isPressed()) {
         circle = KColorUtils::mix(circle, Qt::black, 0.3);
     }
@@ -368,7 +383,15 @@ void Button::drawTrafficLight(QPainter *painter) const
     if (glyphOpacity <= 0)
         return;
 
-    QColor glyph = window.background(KColorScheme::NormalBackground).color();
+    QColor glyph;
+    if (!custom) {
+        glyph = window.background(KColorScheme::NormalBackground).color();
+    } else if (active) {
+        glyph = d->internalSettings()->trafficLightGlyphColor();
+    } else {
+        // unfocused window: glyph follows the title text, like GTK's :backdrop:hover
+        glyph = d->fontColor();
+    }
     glyph.setAlphaF(glyph.alphaF() * glyphOpacity);
 
     QPen pen(glyph);
@@ -408,6 +431,14 @@ void Button::drawTrafficLight(QPainter *painter) const
     default:
         break;
     }
+}
+
+//__________________________________________________________________
+bool Button::isTrafficLight() const
+{
+    auto d = qobject_cast<Decoration *>(decoration());
+    return d && d->internalSettings()->trafficLights()
+        && (type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize);
 }
 
 //__________________________________________________________________
@@ -505,9 +536,20 @@ void Button::reconfigure()
         return;
     }
 
+    const int diameter = d->internalSettings()->trafficLightDiameter();
     switch (type()) {
     case KDecoration3::DecorationButtonType::Spacer:
         setPreferredSize(QSizeF(d->buttonSize() * 0.5, d->buttonSize()));
+        break;
+    case KDecoration3::DecorationButtonType::Close:
+    case KDecoration3::DecorationButtonType::Minimize:
+    case KDecoration3::DecorationButtonType::Maximize:
+        if (d->internalSettings()->trafficLights() && diameter > 0) {
+            // GTK-like box model: circle + padding on both sides; height keeps the titlebar size
+            setPreferredSize(QSizeF(diameter + 2 * d->internalSettings()->trafficLightPadding(), d->buttonSize()));
+        } else {
+            setPreferredSize(QSizeF(d->buttonSize(), d->buttonSize()));
+        }
         break;
     default:
         setPreferredSize(QSizeF(d->buttonSize(), d->buttonSize()));
