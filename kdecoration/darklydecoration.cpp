@@ -308,7 +308,7 @@ void Decoration::updateBlur()
         QRect windowRect(QPoint(0, 0), c->size().toSize());
 
         // Height of the blur region
-        const int blurHeight = (buttonSize() + (Metrics::TitleBar_TopMargin * 2) + 8);
+        const int blurHeight = (buttonHeight() + (Metrics::TitleBar_TopMargin * 2) + 8);
 
         // Corner radius
         const qreal blurRadius = c->isMaximized() ? 0.0 : m_scaledCornerRadius;
@@ -1006,6 +1006,12 @@ int Decoration::buttonSize() const
 }
 
 //________________________________________________________________
+int Decoration::buttonHeight() const
+{
+    return buttonSize() + 2 * m_internalSettings->titleBarVerticalPadding();
+}
+
+//________________________________________________________________
 int Decoration::buttonSpacing() const
 {
     const int custom = m_internalSettings->buttonSpacing();
@@ -1129,7 +1135,9 @@ void Decoration::createShadow()
         painter.setBrush(Qt::NoBrush);
         painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
         if (m_internalSettings->floatingTitlebar()){
-        painter.drawRoundedRect(innerRect.adjusted(0, isMaximized() ? 0 : (buttonSize() + (Metrics::TitleBar_TopMargin * 2) + 13), 0, 0), m_scaledCornerRadius - 0.5, m_scaledCornerRadius - 0.5);
+            painter.drawRoundedRect(innerRect.adjusted(0, isMaximized() ? 0 : (buttonHeight() + (Metrics::TitleBar_TopMargin * 2) + 13), 0, 0),
+                                    m_scaledCornerRadius - 0.5,
+                                    m_scaledCornerRadius - 0.5);
         } else {
         painter.drawRoundedRect(innerRect, m_scaledCornerRadius - 0.5, m_scaledCornerRadius - 0.5);
         }
@@ -1139,7 +1147,9 @@ void Decoration::createShadow()
         painter.setBrush(Qt::black);
         painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
         if (m_internalSettings->floatingTitlebar()){
-        painter.drawRoundedRect(innerRect.adjusted(0, isMaximized() ? 0 : (buttonSize() + (Metrics::TitleBar_TopMargin * 2) + 13), 0, 0), m_scaledCornerRadius + 0.5, m_scaledCornerRadius + 0.5);
+            painter.drawRoundedRect(innerRect.adjusted(0, isMaximized() ? 0 : (buttonHeight() + (Metrics::TitleBar_TopMargin * 2) + 13), 0, 0),
+                                    m_scaledCornerRadius + 0.5,
+                                    m_scaledCornerRadius + 0.5);
         } else {
         painter.drawRoundedRect(innerRect, m_scaledCornerRadius + 0.5, m_scaledCornerRadius + 0.5);
         }
@@ -1166,7 +1176,7 @@ QMarginsF Decoration::bordersFor(qreal scale) const
         top = bottom;
     } else {
         QFontMetrics fm(settings()->font());
-        top += KDecoration3::snapToPixelGrid(std::max(fm.height(), buttonSize()), scale);
+        top += KDecoration3::snapToPixelGrid(std::max(fm.height(), buttonHeight()), scale);
 
         // padding below
         const int baseSize = settings()->smallSpacing();

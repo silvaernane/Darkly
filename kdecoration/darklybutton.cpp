@@ -124,7 +124,11 @@ void Button::paint(QPainter *painter, const QRectF &repaintRegion)
     // menu button
     switch (type()) {
     case KDecoration3::DecorationButtonType::Menu: {
-        const QRectF iconRect = geometry().marginsRemoved(m_padding);
+        QRectF iconRect = geometry().marginsRemoved(m_padding);
+        if (iconRect.height() > iconRect.width()) {
+            iconRect.moveTop(iconRect.top() + (iconRect.height() - iconRect.width()) / 2);
+            iconRect.setHeight(iconRect.width());
+        }
         const auto c = decoration()->window();
         if (auto deco = qobject_cast<Decoration *>(decoration())) {
             const QPalette activePalette = KIconLoader::global()->customPalette();
@@ -168,11 +172,11 @@ void Button::drawIcon(QPainter *painter) const
     if (isTrafficLight()) {
         // circle centred in the content rect; glyphs are drawn in an 18x18 unit box
         const qreal custom = d->internalSettings()->trafficLightDiameter();
-        const qreal diameter = custom > 0 ? custom : rect.height() * 0.9;
+        const qreal diameter = custom > 0 ? custom : qMin(rect.width(), rect.height()) * 0.9;
         QPointF center = rect.center();
         auto c = decoration()->window();
         if (c && c->isMaximized() && d->internalSettings()->floatingTitlebar())
-            center += QPointF(0, rect.height() / 20);
+            center += QPointF(0, rect.width() / 20);
         painter->translate(center);
         painter->scale(diameter / 18, diameter / 18);
         painter->translate(-9, -9);
@@ -180,7 +184,7 @@ void Button::drawIcon(QPainter *painter) const
         return;
     }
 
-    painter->translate(rect.topLeft());
+    painter->translate(rect.topLeft() + QPointF(0, qMax<qreal>(0, (rect.height() - rect.width()) / 2)));
 
     const qreal width(rect.width());
     painter->scale(width / 20, width / 20);
@@ -539,20 +543,20 @@ void Button::reconfigure()
     const int diameter = d->internalSettings()->trafficLightDiameter();
     switch (type()) {
     case KDecoration3::DecorationButtonType::Spacer:
-        setPreferredSize(QSizeF(d->buttonSize() * 0.5, d->buttonSize()));
+        setPreferredSize(QSizeF(d->buttonSize() * 0.5, d->buttonHeight()));
         break;
     case KDecoration3::DecorationButtonType::Close:
     case KDecoration3::DecorationButtonType::Minimize:
     case KDecoration3::DecorationButtonType::Maximize:
         if (d->internalSettings()->trafficLights() && diameter > 0) {
             // GTK-like box model: circle + padding on both sides; height keeps the titlebar size
-            setPreferredSize(QSizeF(diameter + 2 * d->internalSettings()->trafficLightPadding(), d->buttonSize()));
+            setPreferredSize(QSizeF(diameter + 2 * d->internalSettings()->trafficLightPadding(), d->buttonHeight()));
         } else {
-            setPreferredSize(QSizeF(d->buttonSize(), d->buttonSize()));
+            setPreferredSize(QSizeF(d->buttonSize(), d->buttonHeight()));
         }
         break;
     default:
-        setPreferredSize(QSizeF(d->buttonSize(), d->buttonSize()));
+        setPreferredSize(QSizeF(d->buttonSize(), d->buttonHeight()));
         break;
     }
 

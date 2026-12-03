@@ -67,6 +67,7 @@ ConfigWidget::ConfigWidget(QObject *parent, const KPluginMetaData &data, const Q
     connect(m_ui.trafficLightPadding, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
     connect(m_ui.buttonSpacing, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
     connect(m_ui.buttonSideMargin, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
+    connect(m_ui.titleBarVerticalPadding, SIGNAL(valueChanged(int)), SLOT(updateChanged()));
 
     // track animations changes
     connect(m_ui.animationsEnabled, &QAbstractButton::clicked, this, &ConfigWidget::updateChanged);
@@ -118,6 +119,7 @@ void ConfigWidget::load()
     m_ui.trafficLightPadding->setValue(m_internalSettings->trafficLightPadding());
     m_ui.buttonSpacing->setValue(m_internalSettings->buttonSpacing());
     m_ui.buttonSideMargin->setValue(m_internalSettings->buttonSideMargin());
+    m_ui.titleBarVerticalPadding->setValue(m_internalSettings->titleBarVerticalPadding());
 
     // load shadows
     if (m_internalSettings->shadowSize() <= InternalSettings::ShadowVeryLarge)
@@ -167,6 +169,7 @@ void ConfigWidget::save()
     m_internalSettings->setTrafficLightPadding(m_ui.trafficLightPadding->value());
     m_internalSettings->setButtonSpacing(m_ui.buttonSpacing->value());
     m_internalSettings->setButtonSideMargin(m_ui.buttonSideMargin->value());
+    m_internalSettings->setTitleBarVerticalPadding(m_ui.titleBarVerticalPadding->value());
 
     m_internalSettings->setShadowSize(m_ui.shadowSize->currentIndex());
     m_internalSettings->setShadowStrength(qRound(qreal(m_ui.shadowStrength->value() * 255) / 100));
@@ -228,6 +231,7 @@ void ConfigWidget::defaults()
     m_ui.trafficLightPadding->setValue(m_internalSettings->trafficLightPadding());
     m_ui.buttonSpacing->setValue(m_internalSettings->buttonSpacing());
     m_ui.buttonSideMargin->setValue(m_internalSettings->buttonSideMargin());
+    m_ui.titleBarVerticalPadding->setValue(m_internalSettings->titleBarVerticalPadding());
 
     m_ui.shadowSize->setCurrentIndex(m_internalSettings->shadowSize());
     m_ui.shadowStrength->setValue(qRound(qreal(m_internalSettings->shadowStrength() * 100) / 255));
@@ -287,6 +291,8 @@ void ConfigWidget::updateChanged()
     else if (m_ui.buttonSpacing->value() != m_internalSettings->buttonSpacing())
         modified = true;
     else if (m_ui.buttonSideMargin->value() != m_internalSettings->buttonSideMargin())
+        modified = true;
+    else if (m_ui.titleBarVerticalPadding->value() != m_internalSettings->titleBarVerticalPadding())
         modified = true;
 
     // animations

@@ -153,6 +153,13 @@
       <max>24</max>
     </entry>
 
+    <!-- extra space above and below the titlebar buttons -->
+    <entry name="TitleBarVerticalPadding" type = "Int">
+      <default>0</default>
+      <min>0</min>
+      <max>32</max>
+    </entry>
+
     <!-- space between buttons; -1 = automatic -->
     <entry name="ButtonSpacing" type = "Int">
       <default>-1</default>

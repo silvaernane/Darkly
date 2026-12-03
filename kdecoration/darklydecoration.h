@@ -67,6 +67,9 @@ public:
     //* button size
     int buttonSize() const;
 
+    //* button height: button size plus extra titlebar vertical padding
+    int buttonHeight() const;
+
     //* space between buttons (pixels)
     int buttonSpacing() const;
 
